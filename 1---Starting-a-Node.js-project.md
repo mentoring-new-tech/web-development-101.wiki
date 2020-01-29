@@ -18,7 +18,7 @@
 ```
 This is your **package.json**. This file is very important because it carries all the dependencies that your project needs and what file starts your project - in this case the file `server.js`. When we deploy this project later on in the Cloud this file will be essential to a good deploy.
 
-4. Now we need to install our project dependencies: `npm install --save @cloudant/cloudant dotenv express morgan`. The `npm install` when used with the `--save` flag automatically saves the dependencies - or NPM (Node Package Manager)- in the `package.json` file:
+4. Now we need to install our project dependencies: `npm install --save @cloudant/cloudant dotenv express morgan body-parser`. The `npm install` when used with the `--save` flag automatically saves the dependencies - or NPM (Node Package Manager)- in the `package.json` file:
 ```js
 {
   "name": "inventory",
@@ -32,6 +32,7 @@ This is your **package.json**. This file is very important because it carries al
   "license": "Apache-2.0",
   "dependencies": {
     "@cloudant/cloudant": "^4.2.3",
+    "body-parser": "^1.19.0",
     "dotenv": "^8.2.0",
     "express": "^4.17.1",
     "morgan": "^1.9.1"
@@ -39,6 +40,7 @@ This is your **package.json**. This file is very important because it carries al
 }
 ```
 - **@cloudant/cloudant**: Used to make CRUD in the Cloudant database.
+- **body-parser**: Used to parse the body of a request to an object.
 - **dotenv**: Used to load environment variables to the project. Ex.: Cloudant username and password.
 - **express**: Used to create a web server.
 - **morgan**: Used as a middleware of the express server, in order to format the URL messages.
