@@ -31,3 +31,4 @@ Server listening at port 3004.
 ```
 
 3. Now that our server is up and running, lets test the '/' route. In order to do that open your `Postman`:
+![](https://github.com/mentoring-new-tech/web-development-101/blob/resources/Postman.png)
