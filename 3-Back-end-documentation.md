@@ -8,9 +8,9 @@ Our solution is going to be a simple Inventory web app, that we are going to use
 ### Supplier
 ```js
 {
-    name: 'string'
-    cnpj: 'string'
-    address: 'string'
+    name: 'string',
+    cnpj: 'string',
+    address: 'string',
     tel: 'string'
 }
 ```
@@ -18,7 +18,7 @@ Our solution is going to be a simple Inventory web app, that we are going to use
 ### Product
 ```js
 {
-    name: 'string'
+    name: 'string',
     total: 'string'
 }
 ```
@@ -64,4 +64,76 @@ Get all suppliers registered in the database.
 ```sh
 curl -X GET 'http://localhost:3004/api/v1/suppliers/' -i
 curl -X GET 'http://localhost:3004/api/v1/suppliers/?from=0&to=10' -i
+```
+
+### GET /suppliers/:id
+Get a unique supplier registered in the database, based in its `id`. 
+
+**Success Response:**
+
+**Code:** 200 OK
+
+**Response Body:**
+```js
+{
+    success: true,
+    data: Supplier
+}
+```
+
+**Error Response:**
+
+**Code:** 500 Internal Server Error
+
+**Response Body:**
+```js
+{
+    success: false,
+    message: 'string'
+}
+```
+
+**Example**
+```sh
+curl -X GET 'http://localhost:3004/api/v1/suppliers/abc123456789' -i
+```
+
+### POST /suppliers/
+Register a new supplier in the database:
+
+**Request body:**
+```js
+name: 'string', 
+cnpj: 'string', 
+address: 'string',
+tel: 'string',
+```
+
+**Success Response:**
+
+**Code:** 200 OK
+
+**Response Body:**
+```js
+{
+    success: true,
+    data: Supplier
+}
+```
+
+**Error Response:**
+
+**Code:** 500 Internal Server Error
+
+**Response Body:**
+```js
+{
+    success: false,
+    message: 'string'
+}
+```
+
+**Example**
+```sh
+curl -X POST 'http://localhost:3004/api/v1/suppliers/' -i
 ```
