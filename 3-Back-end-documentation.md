@@ -209,3 +209,6 @@ Delete a supplier based in its `id`:
 ```sh
 curl -X DELETE 'http://localhost:3004/api/v1/suppliers/abc123456789' -i 
 ```
+
+## Challenge
+Based in the `suppliers` back-end documentation, create the documentation of the `products` route.
