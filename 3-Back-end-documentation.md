@@ -177,3 +177,35 @@ tel: 'string'
 ```sh
 curl -X PUT 'http://localhost:3004/api/v1/suppliers/abc123456789' -i -d '{"name": "Test", "cnpj": "123.456/0001-10", "address": "Avenida Test 2020", "tel": "19 9999 9999"}'
 ```
+
+### DELETE /suppliers/:id
+Delete a supplier based in its `id`:
+
+**Success Response:**
+
+**Code:** 200 OK
+
+**Response Body:**
+```js
+{
+    success: true,
+    message: 'Supplier deleted successfully.'
+}
+```
+
+**Error Response:**
+
+**Code:** 500 Internal Server Error
+
+**Response Body:**
+```js
+{
+    success: false,
+    message: 'string'
+}
+```
+
+**Example**
+```sh
+curl -X DELETE 'http://localhost:3004/api/v1/suppliers/abc123456789' -i 
+```
