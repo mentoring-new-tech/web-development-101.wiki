@@ -31,10 +31,10 @@ Our solution is going to be a simple Inventory web app, that we are going to use
 Get all suppliers registered in the database.
 
 **Data query:**
-- **from**: In which register to start. Type Expected: number.
-- **to**: In which register to finish. Type Expected: number.
+- **from**: In which register to start. Type Expected: number higher than or equals 0.
+- **to**: In which register to finish. Type Expected: number higher than `from` parameter.
 
-`from` cannot be less than `to`.
+If the conditions above are not met, the system will not use the `Data query`.
 
 **Success Response:**
 
