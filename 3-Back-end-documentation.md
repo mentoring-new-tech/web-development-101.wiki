@@ -106,7 +106,7 @@ Register a new supplier in the database:
 name: 'string', 
 cnpj: 'string', 
 address: 'string',
-tel: 'string',
+tel: 'string'
 ```
 
 **Success Response:**
@@ -135,5 +135,5 @@ tel: 'string',
 
 **Example**
 ```sh
-curl -X POST 'http://localhost:3004/api/v1/suppliers/' -i
+curl -X POST 'http://localhost:3004/api/v1/suppliers/' -i -d '{"name": "Test", "cnpj": "123.456/0001-10", "address": "Avenida Test 123", "tel": "19 9999 9999"}'
 ```
