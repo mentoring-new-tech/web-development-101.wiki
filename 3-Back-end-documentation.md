@@ -63,7 +63,7 @@ If the conditions above are not met, the system will not use the `Data query`.
 **Example**
 ```sh
 curl -X GET 'http://localhost:3004/api/v1/suppliers/' -i
-curl -X GET 'http://localhost:3004/api/v1/suppliers/?from=0&to=10' -i
+curl -X GET 'http://localhost:3004/api/v1/suppliers?from=0&to=10' -i
 ```
 
 ### GET /suppliers/:id
