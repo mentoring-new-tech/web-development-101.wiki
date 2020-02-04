@@ -115,7 +115,7 @@ app.get('/', (req, res, next) => {
 
 /**
  * If the server does not find any GET url matching
- * it will fall where, as * means 'everything'
+ * it will fall here, as * means 'everything'
  */
 app.get('*', (req, res, next) => {
     return res.status(404).send('Web page not found');
@@ -143,7 +143,7 @@ app.use(morgan('dev')); // It will be used to display in the terminal the routes
 
 /**
  * If the server does not find any GET url matching
- * it will fall where, as * means 'everything'
+ * it will fall here, as * means 'everything'
  */
 app.get('*', (req, res, next) => {
     return res.status(404).send('Web page not found');
@@ -198,7 +198,7 @@ app.get('/', (req, res, next) => {
 
 /**
  * If the server does not find any GET url matching
- * it will fall where, as * means 'everything'
+ * it will fall here, as * means 'everything'
  */
 app.get('*', (req, res, next) => {
     return res.status(404).send('Web page not found');
@@ -252,7 +252,7 @@ app.get('/', (req, res, next) => {
 
 /**
  * If the server does not find any GET url matching
- * it will fall where, as * means 'everything'
+ * it will fall here, as * means 'everything'
  */
 app.get('*', (req, res, next) => {
     return res.status(404).send('Web page not found');
