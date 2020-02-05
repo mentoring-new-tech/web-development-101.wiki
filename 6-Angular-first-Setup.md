@@ -36,3 +36,9 @@ Which stylesheet format would you like to use? (Use arrow keys) Use CSS
   Less   [ http://lesscss.org                                             ] 
   Stylus [ http://stylus-lang.com                                         ] 
 ```
+3. Run `cd client`
+4. Run `ng serve -o`. It will open a new tab in your browser with your Angular app up and running!
+
+![Angular Setup](https://github.com/mentoring-new-tech/web-development-101/blob/master/resources/AngularSetup.png)
+
+**By default Angular runs in the port 4200.** For more information about Angular, you can access [here](https://angular.io/).
