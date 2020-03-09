@@ -221,3 +221,41 @@ GET /api/v1/suppliers?from=2&to=3 200 326.926 ms - 263
 
 7. Now we can go ahead and start to develop the **create route**:
 
+```js
+app.post('/api/v1/suppliers/', (req, res, next) => {
+    const doc = {
+        name: req.body.name,
+        cnpj: req.body.cnpj,
+        address: req.body.address,
+        tel: req.body.tel
+    }
+    let database = client.db.use('suppliers'); // We're telling which database we want to use
+    database.insert(doc, (err, body, header) => {
+        if (err) {
+            console.log(err.message); // For troubleshooting purposes
+            return res.status(500).json({
+                success: false,
+                message: 'Internal Server Error'
+            })
+        }
+        /**
+         * Insert id and rev generated in the Cloudant to our doc 
+         * object to send it to the client
+         */
+        doc._id = body.id;
+        doc._rev = body.rev;
+        return res.status(200).json({
+            success: true,
+            data: doc
+        })
+    });
+})
+```
+
+Test - body:
+
+![Creating](https://github.com/mentoring-new-tech/web-development-101/blob/master/resources/CreateSupplier.png)
+
+Test - result:
+
+![Creating 2](https://github.com/mentoring-new-tech/web-development-101/blob/master/resources/CreateSupplier_2.png)
