@@ -252,10 +252,67 @@ app.post('/api/v1/suppliers/', (req, res, next) => {
 })
 ```
 
-Test - body:
+Test - request:
 
 ![Creating](https://github.com/mentoring-new-tech/web-development-101/blob/master/resources/CreateSupplier.png)
 
 Test - result:
 
 ![Creating 2](https://github.com/mentoring-new-tech/web-development-101/blob/master/resources/CreateSupplier_2.png)
+
+8. Now that our database has been populated, we can create the **getOne route**:
+
+```js
+app.get('/api/v1/suppliers/:id', (req, res, next) => {
+    let id = req.params.id; // id receives value :id that came from the client url request
+    let database = client.db.use('suppliers'); // We're telling which database we want to use
+    database.get(id, function (err, body) {
+        if (err) {
+            console.log(err.message); // For troubleshooting purposes
+            return res.status(500).json({
+                success: false,
+                message: 'Internal Server Error'
+            })
+        }
+        return res.status(200).json({
+            success: true,
+            data: body
+        })
+    });
+})
+```
+
+Test - request and result:
+![Get by Id](https://github.com/mentoring-new-tech/web-development-101/blob/master/resources/GetBySupplierId.png)
+
+9. If you try to find a document that doesn't exist, it will throw an error of 'Internal Server Error', which is wrong, because didn't happen an error in the server, the document just doesn't exist, so to fix that we use a conditional in our error handling:
+
+```js
+app.get('/api/v1/suppliers/:id', (req, res, next) => {
+    let id = req.params.id; // id receives value :id that came from the client url request
+    let database = client.db.use('suppliers'); // We're telling which database we want to use
+    database.get(id, function (err, body) {
+        if (err) {
+            console.log(err.message); // For troubleshooting purposes
+            if (err.message === 'missing') {
+                return res.status(404).json({
+                    success: false,
+                    message: 'Register not found in the database'
+                })
+            }
+            return res.status(500).json({
+                success: false,
+                message: 'Internal Server Error'
+            })
+        }
+        return res.status(200).json({
+            success: true,
+            data: body
+        })
+    });
+})
+```
+
+Test - request and result:
+
+![Get by id not found](https://github.com/mentoring-new-tech/web-development-101/blob/master/resources/GetBySupplierId_2.png)
