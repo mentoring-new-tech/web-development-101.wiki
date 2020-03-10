@@ -316,3 +316,71 @@ app.get('/api/v1/suppliers/:id', (req, res, next) => {
 Test - request and result:
 
 ![Get by id not found](https://github.com/mentoring-new-tech/web-development-101/blob/master/resources/GetBySupplierId_2.png)
+
+10. Now let's create our **update route**. This route should validate if the document exists, if yes it should updated the supplier in the database, otherwise it should throw a `Not found` error.
+
+```js
+app.put('/api/v1/suppliers/:id', (req, res, next) => {
+    const doc = {
+        _id: req.params.id, // id receives value :id that came from the client url request
+        name: req.body.name,
+        cnpj: req.body.cnpj,
+        address: req.body.address,
+        tel: req.body.tel
+    }
+    /**
+     * In order to update a document in the Cloudant
+     * we need to find its current rev first, otherwise
+     * the Cloudant will just generate a new document
+     */
+    let id = doc._id;
+    let database = client.db.use('suppliers'); // We're telling which database we want to use
+    database.get(id, function (err, body) {
+        if (err) {
+            console.log(err.message); // For troubleshooting purposes
+            if (err.message === 'missing') {
+                return res.status(404).json({
+                    success: false,
+                    message: 'Register not found in the database'
+                })
+            }
+            return res.status(500).json({
+                success: false,
+                message: 'Internal Server Error'
+            })
+        }
+        doc._rev = body._rev // rev of the document found on the database
+        database.insert(doc, (err, body, header) => { // Now the insert function will update doc instead of creating a new record
+            if (err) {
+                console.log(err.message); // For troubleshooting purposes
+                return res.status(500).json({
+                    success: false,
+                    message: 'Internal Server Error'
+                })
+            }
+            /**
+             * Insert id and rev generated in the Cloudant to our doc 
+             * object to send it to the client
+             */
+            doc._id = body.id;
+            doc._rev = body.rev;
+            return res.status(200).json({
+                success: true,
+                data: doc
+            })
+        });
+    });
+})
+```
+
+Test - request:
+
+![Update request](https://github.com/mentoring-new-tech/web-development-101/blob/master/resources/UpdateSupplier.png)
+
+Test - result:
+
+![Update request - result](https://github.com/mentoring-new-tech/web-development-101/blob/master/resources/UpdateSupplier_2.png)
+
+11. The **update route** should thrown an error, if the `_id` passed was not found:
+
+![Update not found](https://github.com/mentoring-new-tech/web-development-101/blob/master/resources/UpdateSupplier_3.png)
