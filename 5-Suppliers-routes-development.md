@@ -384,3 +384,50 @@ Test - result:
 11. The **update route** should thrown an error, if the `_id` passed was not found:
 
 ![Update not found](https://github.com/mentoring-new-tech/web-development-101/blob/master/resources/UpdateSupplier_3.png)
+
+12. Finally, we can create the **delete route**, that will validade if the document exists and if yes, it will remove it, otherwise it should throw a `Not found` error:
+
+```js
+app.delete('/api/v1/suppliers/:id', (req, res, next) => {
+    /**
+     * Like the update, the DELETE method needs an id and a rev
+     */
+    let id = req.params.id; // id receives value :id that came from the client url request
+    let database = client.db.use('suppliers');
+    database.get(id, function (err, body) {
+        if (err) {
+            console.log(err.message); // For troubleshooting purposes
+            if (err.message === 'missing' || err.message === 'deleted') {
+                return res.status(404).json({
+                    success: false,
+                    message: 'Register not found in the database'
+                })
+            }
+            return res.status(500).json({
+                success: false,
+                message: 'Internal Server Error'
+            })
+        }
+        database.destroy(id, body._rev, (err, body) => {
+            if (err) {
+                return res.status(500).json({
+                    success: false,
+                    message: 'Internal Server Error'
+                })
+            }
+            return res.status(200).json({
+                success: true,
+                message: 'Supplier deleted successfully.'
+            })
+        })
+    });
+})
+```
+
+Test - request and result:
+
+![Delete supplier](https://github.com/mentoring-new-tech/web-development-101/blob/master/resources/DeleteSupplier.png)
+
+13. If we try to run the same request again, it should throw a `Not found` error, as the document has just been deleted:
+
+![Delete document not found](https://github.com/mentoring-new-tech/web-development-101/blob/master/resources/DeleteSupplier_2.png)
