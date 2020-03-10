@@ -431,3 +431,6 @@ Test - request and result:
 13. If we try to run the same request again, it should throw a `Not found` error, as the document has just been deleted:
 
 ![Delete document not found](https://github.com/mentoring-new-tech/web-development-101/blob/master/resources/DeleteSupplier_2.png)
+
+## Challenge
+Based in the `suppliers` routes, develop the `products` routes, based on the products documentation that you did.
