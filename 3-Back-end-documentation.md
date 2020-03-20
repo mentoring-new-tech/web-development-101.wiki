@@ -19,7 +19,8 @@ Our solution is going to be a simple Inventory web app, that we are going to use
 ```js
 {
     name: 'string',
-    total: 'string'
+    total: 'number',
+    price: 'number'
 }
 ```
 
