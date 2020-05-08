@@ -1,4 +1,4 @@
-Creating a component
+# Creating a component
 
 1 - Create a new folder called "components" in app folder
 
