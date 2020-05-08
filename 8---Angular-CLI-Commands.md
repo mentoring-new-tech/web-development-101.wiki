@@ -14,7 +14,7 @@ example = ng generate component home or ng g c home
 
 path = client/src/app/
 
-2 - Navegate to services folder 'path = client/src/app/services' and run ng generate service "serviceName" or ng g s "serviceName"
+2 - Navegate to services folder 'path = client/src/app/services' and run ng generate service "serviceName" or ng g s "serviceName" command
 
 example = ng generate service user or ng g s user
 
