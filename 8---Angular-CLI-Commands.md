@@ -1,4 +1,4 @@
-# Creating a component
+## Creating a component
 
 1 - Create a new folder called "components" in app folder
 
@@ -7,7 +7,7 @@ path = client/src/app/
 2 Run ng generate component "componentName" or ng g c "componentName"
 example = ng generate component home or ng g c home
 
-Creating a service
+## Creating a service
 
 1 - Create a new folder called "services" in app folder
 
