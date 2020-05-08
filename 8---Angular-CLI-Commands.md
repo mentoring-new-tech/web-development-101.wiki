@@ -21,3 +21,5 @@ example = ng generate service user or ng g s user
 ## Running a Project
 
 1 - Run ng serve -o command inside the project folder
+
+path = client/src/app/
