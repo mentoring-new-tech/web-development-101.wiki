@@ -25,3 +25,21 @@ example = ng generate service user or ng g s user
 path = client/src/app/
 
 ## Creating Web Application Components
+
+After to create the components folder in client/src/app/ navegate to this folder using
+
+cd client/src/app/components
+
+### Create Home Component
+
+run ng g c home
+
+In a few seconds 4 file will be created
+
+home.component.ts
+
+home.component.spec
+
+home.component.html
+
+home.component.css
