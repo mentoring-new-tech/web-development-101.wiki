@@ -36,10 +36,10 @@ run ng g c home
 
 In a few seconds 4 file will be created
 
-home.component.ts
+home.component.ts - Controller file of Home component
 
-home.component.spec
+home.component.spec - Teste file of Home component
 
-home.component.html
+home.component.html - HTML file of Home component
 
-home.component.css
+home.component.css - CSS file of Home component
