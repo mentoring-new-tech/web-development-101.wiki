@@ -24,3 +24,10 @@ Although it works, this approach it's not ideal. Instead we're going to create a
   }
 ```
 In this case the Back-end is running in the 3000 port. If you've configured a different port in your `.env` you must update it in the `target` key as well.
+
+3. Finally, we just need to configure our `client/package.json` by replacing the key `start` to the following line:
+
+```js
+"start": "ng serve --proxy-config proxy.config.json -o",
+```
+Now to run our `client` you just need to run `npm start` or `ng serve --proxy-config proxy.config.json -o`.
