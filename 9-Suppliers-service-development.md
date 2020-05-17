@@ -93,3 +93,8 @@ export class SuppliersService {
 
 }
 ```
+
+## Challenges
+
+- The `getAll()` implementation doesn't have the possibility to paginate results. Create a condition to make it possible.
+- Based in the `suppliers` service, create the service for the `products`.
