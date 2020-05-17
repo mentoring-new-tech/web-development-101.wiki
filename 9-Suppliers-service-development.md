@@ -26,13 +26,13 @@ import { EditSupplierComponent } from './component/edit-supplier/edit-supplier.c
     AddSupplierComponent,
     ListSupplierComponent,
     NavbarComponent,
-    EditSupplierComponent,
-    HttpClientModule
+    EditSupplierComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule, /** In Angular, the best practice is to load and configure the router in a separate, top-level module that is dedicated to routing and imported by the root AppModule.  */
-    routing /** const created in app.routing.ts */
+    routing, /** const created in app.routing.ts */
+    HttpClientModule
   ],
   providers: [],
   bootstrap: [AppComponent]
