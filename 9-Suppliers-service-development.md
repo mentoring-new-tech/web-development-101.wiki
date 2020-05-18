@@ -88,7 +88,7 @@ export class SuppliersService {
   }
 
   delete(id: string) {
-    return this.http.get(`/api/v1/suppliers/${id}`);
+    return this.http.delete(`/api/v1/suppliers/${id}`);
   }
 
 }
