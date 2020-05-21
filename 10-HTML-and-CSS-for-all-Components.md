@@ -1,0 +1,7 @@
+## Home Component
+### home.component.html
+<div class="jumbotron jumbotron-fluid">
+    <div class="container">
+      <h5 class="display-4">Web Development Application 101</h5>
+    </div>
+</div>
