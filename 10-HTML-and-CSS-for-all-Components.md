@@ -155,14 +155,14 @@ export class AddSupplierComponent implements OnInit {
 
 ### edit-supplier.component.html
 
-#### <!-- Div tag separates groups of related menu items with a divider -->
+```html
+<!-- Div tag separates groups of related menu items with a divider -->
 
 <!-- All HTML headings, <h1> through <h6>, are available -->
 
 <!-- Containers are the most basic layout element in Bootstrap and are required when using our default grid system -->
 
-
-#### `<div class="container-fluid col-4"><!-- Here we are using 4 of 12 columns and centralizing the component-->`
+<div class="container-fluid col-4"><!-- Here we are using 4 of 12 columns and centralizing the component-->`
 
     <h3>Edit Supplier</h3>
         <form>
@@ -185,11 +185,11 @@ export class AddSupplierComponent implements OnInit {
             <button type="submit" class="btn btn-danger">Cancel</button>
             <button type="submit" class="btn btn-primary">Edit</button>
         </form>
-`</div>`
-
+</div>
+```
 ### edit-supplier.component.css
-
-#### /* The CSS property margin defines the margin area on the four sides of the element. */
+```css
+/* The CSS property margin defines the margin area on the four sides of the element. */
 
 .container-fluid {
 
@@ -204,10 +204,11 @@ export class AddSupplierComponent implements OnInit {
     margin: 5px; /* In this case we have 5px for top, right, bottom and left */
 
 }
-
+```
 ### edit-supplier.component.ts
 
-#### import { Component, OnInit } from '@angular/core';
+```ts
+import { Component, OnInit } from '@angular/core';
 
 @Component({
 
@@ -228,64 +229,45 @@ export class EditSupplierComponent implements OnInit {
   }
 
 }
-
+```
 ## List Supplier Component
 
 ### list-supplier.componet.html
 
-#### <!-- Div tag separates groups of related menu items with a divider -->
-`<div class="container-fluid col-10"><!-- Here we are using 10 of 12 columns and centralizing the component -->`
+```html
+<!-- Div tag separates groups of related menu items with a divider -->
+<div class="container-fluid col-10"><!-- Here we are using 10 of 12 columns and centralizing the component -->
       
 <h3>Suppliers List</h3>
 
-      `<table class="table"> <!-- Tag for table creation -->`
+      <table class="table"> <!-- Tag for table creation -->
         <thead>
-
           <tr><!-- Each table row is defined with the <tr> tag -->
-
             <th scope="col">#</th> <!-- A table header is defined with the <th> tag -->
-
             <th scope="col">Name</th>
-
             <th scope="col">CNPJ</th>
-
             <th scope="col">Address</th>
-
             <th scope="col">Tel</th>
-
             <th scope="col">Actions</th>
-
           </tr>
-
         </thead>
-
         <tbody> <!-- Table body-->
-
           <tr>
-
             <th scope="row">1</th>
-
             <td>Mark</td> <!-- A table data/cell is defined with the <td> tag -->
-
             <td>555444333222</td>
-
             <td>@mdo</td>
-
             <td>9999</td>
-
             <td><span id="delete" (click)="alertDelete()">Delete</span><span id="edit" [routerLink]="['/edit-supplier', 'test']">Edit</span></td>
-
           </tr>
-
         </tbody>
-
-     ` </table>`
-
-`</div>`
-
+      </table>
+</div>
+```
 ### list-supplier.component.css
 
-#### /* The CSS property margin defines the margin area on the four sides of the element. */
+```css
+/* The CSS property margin defines the margin area on the four sides of the element. */
 
 .table{
 
@@ -323,7 +305,7 @@ export class EditSupplierComponent implements OnInit {
 
     cursor: pointer;
 }
-
+```ts
 ### list-supplier.component.ts
 
 #### import { Component, OnInit } from '@angular/core';
@@ -351,3 +333,4 @@ export class ListSupplierComponent implements OnInit {
    
   }
 }
+```
