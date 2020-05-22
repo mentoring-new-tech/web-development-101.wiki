@@ -1,7 +1,8 @@
 ## AppRouting 
 ### app.routing.ts
 
-#### import { ModuleWithProviders } from '@angular/core';
+```ts
+import { ModuleWithProviders } from '@angular/core';
 
 import { Routes, RouterModule } from '@angular/router';
 
@@ -30,30 +31,31 @@ const APP_ROUTES: Routes =  [
 ];
 
 export const routing: ModuleWithProviders = RouterModule.forRoot(APP_ROUTES);
+```
 
 ## Navbar Component
 
 ### navbar.component.html
 
-#### `<nav class="nav">`
+```html
+<nav class="nav">
     <a class="nav-link" routerLink="home">Web Development 101</a> <!-- This link sends the user to homepage -->
 
     <a class="nav-link" routerLink="add-supplier">Add Supplier</a> <!-- This link sends the user to add-supplier component-->
 
     <a class="nav-link" routerLink="list-supplier">Suppliers List</a> <!-- This link sends the user to supplier-list component -->
-
-`</nav>`
+</nav>
+```
 
 ### navbar.component.css
 
-#### nav{
+```css
+nav{
     background: blue; /* change the color to blue*/
 }
 
 nav a{
-
     color: white; /* change the font color to white*/
-
 }
 
 .container{
@@ -61,29 +63,31 @@ nav a{
     text-align: center; /* centralize text*/
 
 }
+```
 
 ## Home Component
 ### home.component.html
 
-#### 
-`<div class="jumbotron jumbotron-fluid">`
+```html
+<div class="jumbotron jumbotron-fluid">
 
     <div class="container">
 
       <h5 class="display-4">Web Development Application 101</h5>
 
     </div>
-
-`</div>`
+</div>
+```
 
 ## Add Supplier Component
 
 ### add-supplier.component.html
 
-#### <!-- Div tag separates groups of related menu items with a divider -->
+```html
+<!-- Div tag separates groups of related menu items with a divider -->
 <!-- All HTML headings, <h1> through <h6>, are available -->
 <!-- Containers are the most basic layout element in Bootstrap and are required when using our default grid system -->
-####`<div class="container-fluid col-4"><!-- Here we are using 4 of 12 columns and centralizing the component-->`
+<div class="container-fluid col-4"><!-- Here we are using 4 of 12 columns and centralizing the component-->
 
     <h3>Add Supplier</h3>
         <form>
@@ -105,29 +109,28 @@ nav a{
             </div>
             <button type="submit" class="btn btn-success">Save</button>
         </form>
-
-`</div>`
+</div>
+```
 
 ### add-supplier.component.css
 
-#### /* The CSS property margin defines the margin area on the four sides of the element. */
+```css
+/* The CSS property margin defines the margin area on the four sides of the element. */
 
 .container-fluid {
-
     margin-top: 50px;
-
 }
 
 .btn{
-
     width: 100px;
-
     margin: 5px; /* In this case we have 5px for top, right, bottom and left */
-
 }
+```
+
 ### add-supplier.component.ts
 
-#### import { Component, OnInit } from '@angular/core';
+```ts
+import { Component, OnInit } from '@angular/core';
 
 @Component({
 
@@ -146,6 +149,7 @@ export class AddSupplierComponent implements OnInit {
   }
 
 }
+```
 
 ## Edit Supplier Component
 
