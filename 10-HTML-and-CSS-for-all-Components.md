@@ -305,10 +305,11 @@ export class EditSupplierComponent implements OnInit {
 
     cursor: pointer;
 }
-```ts
+```
 ### list-supplier.component.ts
 
-#### import { Component, OnInit } from '@angular/core';
+```ts
+import { Component, OnInit } from '@angular/core';
 
 @Component({
 
