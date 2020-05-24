@@ -13,7 +13,7 @@ Server listening at port 3000.
 
 **Terminal 2 - Client**
 ```sh
-npm start
+cd client; npm start
 
 10% building 3/3 modules 0 active[HPM] Proxy created: /api  ->  http://localhost:3000
 [HPM] Subscribed to http-proxy events:  [ 'error', 'close' ]
