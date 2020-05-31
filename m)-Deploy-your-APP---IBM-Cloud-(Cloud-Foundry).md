@@ -290,3 +290,5 @@ start command:   npm start
 12. Copy the http address that appears in the output.routes and open it in your browser.
 
 ![AppDeployed](https://github.com/mentoring-new-tech/web-development-101/blob/master/resources/WebAppDeployed.png)
+
+**Congratulations! You've deployed your first web app in the Cloud!**
