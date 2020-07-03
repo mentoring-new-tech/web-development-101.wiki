@@ -335,3 +335,6 @@ export class ListSupplierComponent implements OnInit {
   }
 }
 ```
+
+## Challenge
+Based in the `suppliers` components, create the `products` components.
