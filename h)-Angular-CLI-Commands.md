@@ -101,3 +101,7 @@ edit-supplier.component.spec - Test file of EditSupplier component
 edit-supplier.component.html - HTML file of EditSupplier component
 
 edit-supplier.component.css - CSS file of EditSupplier component
+
+
+## Challenge
+Based in the `suppliers` components creation, create the components of the `products`.
